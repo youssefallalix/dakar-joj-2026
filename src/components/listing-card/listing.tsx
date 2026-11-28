@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { cn } from "cn";
 import { useUser, useClerk } from "@clerk/clerk-react";
@@ -15,6 +15,7 @@ import {
   Phone,
   MessageCircle,
   Mail,
+  Play,
   Share2,
   Unlock,
 } from "lucide-react";
@@ -166,10 +167,16 @@ export function BusinessDetails({ listing }: { listing: unknown }) {
   const { setSelectedPlace } = useStateContext();
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
+  const mediaContainerRef = useRef<HTMLDivElement>(null);
   const { setIsOpen, setModalContent } = useModalContext();
   const [route, setRoute] = useState<RouteSummary>(null);
   const [location, setLocation] = useState<Coordinates | null>(null);
   const [locationStatus, setLocationStatus] = useState<LocationStatus>("idle");
+  const pauseVideos = useCallback(() => {
+    mediaContainerRef.current?.querySelectorAll("video").forEach((video) => {
+      video.pause();
+    });
+  }, []);
 
   const handleRequireSignIn = () => {
     setModalContent({
@@ -388,12 +395,46 @@ export function BusinessDetails({ listing }: { listing: unknown }) {
       return;
     }
 
-    setCurrent(api.selectedScrollSnap() + 1);
-
-    api.on("select", () => {
+    const handleSelect = () => {
       setCurrent(api.selectedScrollSnap() + 1);
-    });
-  }, [api]);
+      pauseVideos();
+    };
+
+    handleSelect();
+    api.on("select", handleSelect);
+    return () => {
+      api.off("select", handleSelect);
+    };
+  }, [api, pauseVideos]);
+
+  useEffect(() => {
+    const mediaContainer = mediaContainerRef.current;
+    if (!mediaContainer) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting || entry.intersectionRatio < 0.25) {
+        pauseVideos();
+      }
+    }, { threshold: 0.25 });
+    observer.observe(mediaContainer);
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) pauseVideos();
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [pauseVideos]);
+
+  useEffect(() => {
+    const videos = mediaContainerRef.current?.querySelectorAll("video");
+    return () => {
+      videos?.forEach((video) => video.pause());
+    };
+  }, [listing]);
 
   if (!business) {
     return (
@@ -414,6 +455,10 @@ export function BusinessDetails({ listing }: { listing: unknown }) {
     [api]
   );
   const category = BUSINESS_CATEGORIES[business.cat as keyof typeof BUSINESS_CATEGORIES];
+  const mediaItems = [
+    ...business.photos.map((src) => ({ src, type: "image" as const })),
+    ...(business.videos ?? []).map((src) => ({ src, type: "video" as const })),
+  ];
 
   return (
     <div className="relative flex flex-col gap-2">
@@ -442,36 +487,51 @@ export function BusinessDetails({ listing }: { listing: unknown }) {
       <div className="w-full h-full flex flex-col items-stretch justify-center overflow-y-auto">
         <div className="w-full flex flex-col gap-2 py-2">
           <div className="relative w-full rounded-2xl overflow-hidden">
-            {business.photos.length > 0 ? (
+            {mediaItems.length > 0 ? (
               <div className="relative space-y-1">
-                <Carousel
-                  className="relative w-full"
-                  setApi={setApi}
-                  plugins={[Fade()]}
-                >
-                  <CarouselContent>
-                    {business.photos.map((image, index) => {
-                      return (
-                        <CarouselItem className="overflow-hidden" key={index}>
-                          <PlaceMedia
-                            image={image}
-                            placeName={business.name}
-                            category={business.cat}
-                          />
-                        </CarouselItem>
-                      )
-                    })}
-                  </CarouselContent>
-                </Carousel>
+                <div ref={mediaContainerRef}>
+                  <Carousel
+                    className="relative w-full"
+                    setApi={setApi}
+                    plugins={[Fade()]}
+                  >
+                    <CarouselContent>
+                      {mediaItems.map((media, index) => {
+                        return (
+                          <CarouselItem className="overflow-hidden" key={index}>
+                            {media.type === "image" ? (
+                              <PlaceMedia
+                                image={media.src}
+                                placeName={business.name}
+                                category={business.cat}
+                              />
+                            ) : (
+                              <div className="aspect-video overflow-hidden rounded-2xl bg-black">
+                                <video
+                                  src={getMediaUrl(media.src)}
+                                  controls
+                                  playsInline
+                                  preload="metadata"
+                                  aria-label={`${business.name} video`}
+                                  className="size-full object-contain"
+                                />
+                              </div>
+                            )}
+                          </CarouselItem>
+                        )
+                      })}
+                    </CarouselContent>
+                  </Carousel>
+                </div>
 
-                {business.photos.length > 1 && (
+                {mediaItems.length > 1 && (
                 <Carousel
                   orientation="horizontal"
                   className="w-full"
                 >
                   <div className="mask-x-from-90%">
                     <CarouselContent className="my-1 flex">
-                      {business.photos.map((image, index) => (
+                      {mediaItems.map((media, index) => (
                         <CarouselItem
                           className={cn(
                             "basis-1/4 cursor-pointer transition-opacity",
@@ -480,11 +540,27 @@ export function BusinessDetails({ listing }: { listing: unknown }) {
                           key={index}
                           onClick={() => handleThumbClick(index)}
                         >
-                          <img
-                            alt={business.name}
-                            className="size-full rounded-2xl aspect-video object-cover"
-                            src={getMediaUrl(image)}
-                          />
+                          {media.type === "image" ? (
+                            <img
+                              alt={business.name}
+                              className="size-full rounded-2xl aspect-video object-cover"
+                              src={getMediaUrl(media.src)}
+                            />
+                          ) : (
+                            <div className="relative aspect-video overflow-hidden rounded-2xl bg-muted">
+                              <video
+                                src={getMediaUrl(media.src)}
+                                muted
+                                playsInline
+                                preload="metadata"
+                                aria-hidden="true"
+                                className="size-full object-cover"
+                              />
+                              <span className="absolute inset-0 flex items-center justify-center bg-black/20 text-white">
+                                <Play className="size-5 fill-current" />
+                              </span>
+                            </div>
+                          )}
                         </CarouselItem>
                       ))}
                     </CarouselContent>
