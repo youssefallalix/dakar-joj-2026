@@ -155,8 +155,8 @@ export function PricingPage() {
         <div className="flex flex-col items-start justify-start sm:flex-row sm:items-center sm:justify-center gap-4">
         <div className="flex items-start gap-1">
           <CreditCard className="w-5 h-5 text-[var(--accent-color-1)]"/>
-          <span className="font-bold text-sm text-foreground">{t("pricing.single_payment", "Un seul paiement")}</span>{" · "}
-          <span className="font-normal text-sm text-muted-foreground">{t("pricing.no_subscription", "pas d'abonnement")}</span>
+          <span className="font-bold text-sm text-foreground">{t("pricing.onetime_payment", "One time Payment")}</span>{" · "}
+          <span className="font-normal text-sm text-muted-foreground">{t("pricing.no_subscription", "No subscription")}</span>
         </div>
         <div className="flex items-start gap-1">
           <Calendar className="w-5 h-5 text-[var(--accent-color-2)]"/>
@@ -165,8 +165,8 @@ export function PricingPage() {
         </div>
         <div className="flex items-start gap-1">
           <Star className="w-5 h-5 text-[var(--accent-color-3)]"/>
-          <span className="font-bold text-sm text-foreground">{t("pricing.launch_offer", "Offre de lancement")}</span>{" · "}
-          <span className="font-normal text-sm text-muted-foreground">{t("pricing.reduced_price", "prix réduits")} </span>
+          <span className="font-bold text-sm text-foreground">{t("pricing.custom_offers", "Custom Offers")}</span>
+          <span className="font-normal text-sm text-muted-foreground">{t("pricing.to_your_needs", "adapted to your neeeds")} </span>
         </div>
         </div>
 
@@ -263,13 +263,24 @@ export function PricingPage() {
                           color: item.color,
                         }}
                       >
-                        {formatPrice(item.price)} <span className="text-sm font-medium">FCFA</span>
+                        {formatPrice(item.price)}
+                        {item.price !== Infinity && (
+                          <>
+                            {" "}
+                            <span className="text-sm font-medium">
+                              FCFA {item.recurrence === "monthly" ? t("monthly", "per month") : t("yearly", "per year")}
+                            </span>
+                          </>
+                        )}
                       </div>
                     </CardDescription>
                     <CardDescription>
                       {item.price > 0 && item.price !== Infinity && (
                         <span className="text-[13px] line-through">
-                          {formatPrice(item.old_price)} <span>FCFA</span>
+                          {formatPrice(item.old_price)}{" "}
+                          <span>
+                            FCFA {item.recurrence === "monthly" ? t("monthly", "per month") : t("yearly", "per year")}
+                          </span>
                         </span>
                       )}
                       <span className="text-[13px] font-normal text-muted-foreground">

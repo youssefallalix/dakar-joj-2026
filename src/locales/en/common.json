@@ -5,6 +5,8 @@
   "settings": "Settings",
   "terms": "Terms of service",
   "all": "All",
+  "yearly": "yearly",
+  "monthly": "monthly",
   "common": {
     "back": "Back",
     "continue": "Continue",
@@ -321,12 +323,12 @@
     "recommended": "Recommended",
     "popular": "Popular",
     "current_plan": "Current plan",
-    "single_payment": "Single Payment",
+    "onetime_payment": "One time Payment",
     "no_subscription": "No Subscription",
     "visible": "Visible",
-    "until_date": "Until Date",
-    "launch_offer": "Launch Offer",
-    "reduced_price": "Reduced Price"
+    "until_date": "for one year",
+    "custom_offers": "Custom offers",
+    "to_your_needs": "adapted to your needs"
   },
   "admin": {
     "admin": "Administration",

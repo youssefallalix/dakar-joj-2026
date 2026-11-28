@@ -5,6 +5,8 @@
   "settings": "Paramètres",
   "terms": "Conditions générales d'utilisation",
   "all": "Tout",
+  "yearly": "par an",
+  "monthly": "par mois",
   "common": {
     "back": "Retour",
     "continue": "Continuer",
@@ -321,12 +323,12 @@
     "recommended": "Recommandé",
     "popular": "Le plus populaire",
     "current_plan": "Plan actuel",
-    "single_payment": "Un seul paiement",
+    "onetime_payment": "Un seul paiement",
     "no_subscription": "pas d'abonnement",
     "visible": "Visible",
-    "until_date": "jusqu'au 31 décembre 2026",
-    "launch_offer": "Offre de lancement",
-    "reduced_price": "prix réduits"
+    "until_date": "pour une durée d'un an",
+    "custom_offers": "Offres personnalisées",
+    "to_your_needs": "adaptées à vos besoins"
   },
   "admin": {
     "admin": "Administration",
