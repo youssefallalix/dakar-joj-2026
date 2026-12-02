@@ -84,6 +84,7 @@ export function GlobalPlacesTab({
         url.searchParams.set("limit", "8");
         url.searchParams.set("accept-language", i18n.language || "en",);
         url.searchParams.set("addressdetails", "1");
+        url.searchParams.set("countrycodes", "sn");
 
         if (proximity) {
           const delta = 1.0;
@@ -180,6 +181,7 @@ export function GlobalPlacesTab({
                   key={f.place_id}
                   variant="default"
                   size="xs"
+                  onMouseDown={(event) => event.preventDefault()}
                   onClick={() => handleZoomTo(f)}
                   className="hover:bg-primary/10 transition cursor-pointer"
                 >
