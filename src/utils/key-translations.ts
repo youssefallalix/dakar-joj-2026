@@ -10,6 +10,7 @@ export const getFriendlyCategoryName = (
     resto: t("listing_types.resto", "Restaurant"),
     concess: t("listing_types.concess", "Concession"),
     boutique: t("listing_types.boutique", "Store"),
+    travel_agency: t("listing_types.travel_agency", "Travel Agency"),
     galerie: t("listing_types.gallerie", "Gallery"),
   };
 

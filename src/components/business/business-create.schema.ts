@@ -20,6 +20,7 @@ export const businessCreateSchema = z.object({
     "concess",
     "boutique",
     "galerie",
+    "travel_agency",
   ]),
 
   name: z.string().trim().min(1, "Name is required"),

@@ -201,7 +201,7 @@
     "your_listing_appears_here": "Votre établissement apparaît ici.",
     "listing_limit_reached": "Vous avez atteint la limite d’établissements pour votre plan actuel.",
     "listbusiness": "Référencez votre établissement",
-    "business_description": "Hôtels, restaurants, boutiques, concessions automobiles, musées, galeries… Rejoignez la carte officielle des visiteurs des Jeux.",
+    "business_description": "Hôtels, restaurants, agences de voyages, boutiques, concessions automobiles, musées, galeries… Rejoignez la carte officielle des visiteurs des Jeux.",
     "pricing": "Voir les plans",
     "selectplan": "Nos plans",
     "current_plan": "Votre plan actuel",
@@ -423,7 +423,8 @@
     "resto": "Restaurant",
     "concess": "Concession",
     "boutique": "Boutique",
-    "gallerie": "Galerie"
+    "gallerie": "Galerie",
+    "travel_agency": "Agence de voyages"
   },
   "placeCategory": {
     "competition": "Sites de compétition",

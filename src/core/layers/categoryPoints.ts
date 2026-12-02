@@ -116,6 +116,7 @@ const LOCAL_IMG_BY_BUSINESS_CATEGORY: Record<string, string> = {
   concess: "/markers/car.png",
   boutique: "/markers/clothes.png",
   galerie: "/markers/photo.png",
+  travel_agency: "/markers/pinother.png",
 };
 
 // deterministic id from path

@@ -201,7 +201,7 @@
     "your_listing_appears_here": "Your listing appears here.",
     "listing_limit_reached": "You've reached the listing limit for your current plan.",
     "listbusiness": "List your business",
-    "business_description": "Hotels, restaurants, shops, car dealerships, museums, galleries — join the official visitor map.",
+    "business_description": "Hotels, restaurants, travel agencies, shops, car dealerships, museums, galleries — join the official visitor map.",
     "pricing": "See plans",
     "selectplan": "Our plans",
     "current_plan": "Your current plan",
@@ -423,7 +423,8 @@
     "resto": "Restaurant",
     "concess": "Concession",
     "boutique": "Boutique",
-    "gallerie": "Galerie"
+    "gallerie": "Galerie",
+    "travel_agency": "Travel Agency"
   },
   "placeCategory": {
     "competition": "Competition Sites",

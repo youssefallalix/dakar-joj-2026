@@ -1,4 +1,13 @@
-import { type LucideComponent, Car, Hotel, House, Palette, ShoppingBag, Utensils } from "lucide-react";
+import {
+  type LucideComponent,
+  Car,
+  Hotel,
+  House,
+  Palette,
+  Plane,
+  ShoppingBag,
+  Utensils
+} from "lucide-react";
 import { PRICING_PLANS } from "../pricing/pricingplans.config";
 
 export type FieldOption = {
@@ -178,6 +187,50 @@ export const BUSINESS_CATEGORIES: BusinessCategories = {
       { name: "expoType", type: "text", label: "Types d'exposition" },
       { name: "entryFees", type: "number", label: "Prix d'entrée" },
       { name: "days", type: "text", label: "Jours d'ouverture" },
+    ],
+  },
+
+  travel_agency: {
+    icon: Plane,
+    label: "Agence de voyages",
+    fields: [
+      {
+        name: "services",
+        type: "multi",
+        label: "Services",
+        options: [
+          { label: "Billetterie avion", value: "billetterie_avion" },
+          { label: "Circuits touristiques", value: "circuits_touristiques" },
+          { label: "Transferts aéroport", value: "transferts_aeroport" },
+          { label: "Réservation hôtels", value: "reservation_hotels" },
+          { label: "Visa & formalités", value: "visa_formalites" },
+          { label: "Location de voiture", value: "location_voiture" },
+          { label: "Excursions JOJ", value: "excursions_joj" },
+        ],
+      },
+      {
+        name: "destinations",
+        label: "Destinations phares (Dakar, Saly, Saint-Louis, Sine-Saloum...)",
+      },
+      {
+        name: "startingPrice",
+        type: "number",
+        label: "Forfait (à partir de)",
+        unit: "FCFA",
+      },
+      {
+        name: "languages",
+        type: "multi",
+        label: "Langues parlées",
+        options: [
+          { label: "Français", value: "francais" },
+          { label: "Anglais", value: "anglais" },
+          { label: "Wolof", value: "wolof" },
+          { label: "Espagnol", value: "espagnol" },
+          { label: "Arabe", value: "arabe" },
+          { label: "Portugais", value: "portugais" },
+        ],
+      },
     ],
   },
 } as const;
