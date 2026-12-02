@@ -115,9 +115,19 @@ export const BusinessContent = () => {
       <div className="flex flex-col gap-4">
         {isSignedIn ? (
           <>
+            <div className="flex items-center justify-between gap-2">
             <h2 className="text-xs text-muted-foreground uppercase">
               {t("business.current_plan", "Current plan")}
             </h2>
+
+              <Button
+                variant="link"
+                size="sm"
+                onClick={() => navigate("/pricing")}
+              >
+                {t("business.pricing", "See plans")}
+              </Button>
+            </div>
 
             <Item
               variant="outline"
